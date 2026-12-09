@@ -1,4 +1,4 @@
-# Rivet Deploy Action v2 — for Rivet v3
+# Rivet Deploy Action for Rivet v3
 
 Map branches to **existing Rivet Cloud clusters**. Optionally deploy every other branch to a **single Fly Machine** running the app with RivetKit's automatic local engine, like a dev machine. Unmapped branches are skipped when previews are disabled or no Fly token is configured.
 
