@@ -17,7 +17,7 @@ For Fly previews, add this GitHub Actions secret:
 
 - `FLY_API_TOKEN`: a Fly organization token that can create, deploy, and delete preview apps. Only needed for Fly previews.
 
-Use the published CLI with v3 support, for example `rivet-cli-version: '3.0.0'`.
+Authenticating with OIDC needs `rivet-dev/deploy-action@v2.0.0-rc.2` or later and Rivet CLI `3.1.2` or later, for example `rivet-cli-version: '3.1.2'`. With `rivet-token`, any CLI with v3 support works.
 
 For previews, use RivetKit `3.0.1-preview.2`, which fixes local Engine recovery when a VM reuses a process ID. This version was tested with plain `registry.start()`, persistent state, and stop/wake cycles, without a startup workaround or dependency override.
 
@@ -46,9 +46,9 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-      - uses: rivet-dev/deploy-action@v2.0.0-rc.1
+      - uses: rivet-dev/deploy-action@v2.0.0-rc.2
         with:
-          rivet-cli-version: '3.0.0'
+          rivet-cli-version: '3.1.2'
           rivet-org: my-org
           branch-clusters: |
             {
